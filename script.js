@@ -251,23 +251,40 @@ const markSeen = n => {
 
 /* แสดงภาพหน้าจอจาก assets/screenshots และสำรองที่โฟลเดอร์หลัก */
 
+
+/* ระบบแสดงรูปโปรไฟล์ */
 function profileImageHTML() {
   return `
     <img
-      src="./assets/profile/profile.webp"
-      alt="The creator"
       class="profile-image"
+      src="./profile.webp"
+      alt="รูปผู้จัดทำ"
+      loading="lazy"
       onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
     >
-    <div class="profile-image-missing" style="display:none">
+    <div
+      class="profile-image-missing"
+      style="
+        display:none;
+        width:100%;
+        min-height:260px;
+        align-items:center;
+        justify-content:center;
+        flex-direction:column;
+        gap:10px;
+        background:#f3e8f0;
+        color:#6a4267;
+        text-align:center;
+        padding:20px;
+      "
+    >
       <span style="font-size:42px">🌷</span>
       <strong>MAGIC GARDEN</strong>
-      <span>ไม่สามารถโหลดรูปโปรไฟล์ได้</span>
+      <span>ไม่พบไฟล์ profile.webp</span>
     </div>
   `;
 }
 
-/* แก้ไขระบบโหลดรูปโปรไฟล์สำหรับ GitHub Pages */
 /* ระบบโหลดรูปโปรไฟล์สำหรับ GitHub Pages */
 
 function profileImageHTML() {
