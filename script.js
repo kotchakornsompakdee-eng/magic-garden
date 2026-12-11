@@ -277,23 +277,21 @@ function screenshotHTML(number, alt) {
 }
 
 /* แก้ไขระบบโหลดรูปโปรไฟล์สำหรับ GitHub Pages */
+/* ระบบโหลดรูปโปรไฟล์สำหรับ GitHub Pages */
 function profileImageHTML() {
   return `
     <img
       class="avatar"
-      src="./assets/profile/profile.webp"
+      src="./profile.webp"
       alt="รูปถ่ายผู้จัดทำ"
       loading="eager"
       onerror="
-        if (!this.dataset.triedRoot) {
-          this.dataset.triedRoot = '1';
-          this.src = '/magic-garden/assets/profile/profile.webp';
-        } else {
-          this.style.display = 'none';
-          this.nextElementSibling.style.display = 'flex';
-        }
+        this.style.display = 'none';
+        this.nextElementSibling.style.display = 'flex';
       "
     >
+  `;
+}
     <div
       class="profile-image-missing"
       style="
