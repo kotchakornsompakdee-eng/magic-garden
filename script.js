@@ -249,7 +249,7 @@ const markSeen = n => {
   } catch (e) {}
 };
 
-/* แสดงภาพได้ทั้งใน assets/screenshots และโฟลเดอร์หลัก */
+/* แสดงภาพหน้าจอจาก assets/screenshots และสำรองที่โฟลเดอร์หลัก */
 function screenshotHTML(number, alt) {
   const filename = `lesson${String(number).padStart(2, "0")}.png`;
 
@@ -272,6 +272,47 @@ function screenshotHTML(number, alt) {
       <div class="screenshot-missing" style="display:none">
         ไม่พบไฟล์ภาพ ${filename} กรุณาตรวจสอบชื่อไฟล์และตำแหน่งภาพใน GitHub
       </div>
+    </div>
+  `;
+}
+
+/* แก้ไขระบบโหลดรูปโปรไฟล์สำหรับ GitHub Pages */
+function profileImageHTML() {
+  return `
+    <img
+      class="avatar"
+      src="./assets/profile/profile.webp"
+      alt="รูปถ่ายผู้จัดทำ"
+      loading="eager"
+      onerror="
+        if (!this.dataset.triedRoot) {
+          this.dataset.triedRoot = '1';
+          this.src = '/magic-garden/assets/profile/profile.webp';
+        } else {
+          this.style.display = 'none';
+          this.nextElementSibling.style.display = 'flex';
+        }
+      "
+    >
+    <div
+      class="profile-image-missing"
+      style="
+        display:none;
+        width:100%;
+        min-height:260px;
+        align-items:center;
+        justify-content:center;
+        flex-direction:column;
+        gap:10px;
+        background:#f3e8f0;
+        color:#6a4267;
+        text-align:center;
+        padding:20px;
+      "
+    >
+      <span style="font-size:42px">🌷</span>
+      <strong>MAGIC GARDEN</strong>
+      <span>กรุณาตรวจสอบไฟล์ assets/profile/profile.webp</span>
     </div>
   `;
 }
@@ -499,7 +540,7 @@ function portfolio() {
     <div class="profile-layout">
       <aside class="profile-card">
         <div class="portrait-wrap">
-          <img class="avatar" src="assets/profile/profile.webp" alt="รูปถ่ายผู้จัดทำ">
+          ${profileImageHTML()}
           <span class="portrait-note">The creator · Academic portfolio</span>
         </div>
 
@@ -922,7 +963,6 @@ function checkAnswer(i, j, btn) {
 function route() {
   const h = location.hash || "#home";
 
-  // หากเป็นหัวข้อย่อยในบทเรียน ให้เบราว์เซอร์เลื่อนไปยังหัวข้อนั้น
   if (document.getElementById(h.slice(1))) return;
 
   if (h === "#home") {
