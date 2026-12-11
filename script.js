@@ -278,16 +278,15 @@ function screenshotHTML(number, alt) {
 
 /* แก้ไขระบบโหลดรูปโปรไฟล์สำหรับ GitHub Pages */
 /* ระบบโหลดรูปโปรไฟล์สำหรับ GitHub Pages */
-function portfolio() {
+
+function profileImageHTML() {
   return `
-    <section>
-      <div class="portrait-wrap">
-        ${profileImageHTML()}
-        <span class="portrait-note">The creator · Academic portfolio</span>
-      </div>
-    </section>
-  `;
-}
+    <img
+      src="./profile.webp"
+      alt="The creator"
+      class="profile-image"
+      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+    >
     <div
       class="profile-image-missing"
       style="
@@ -306,11 +305,23 @@ function portfolio() {
     >
       <span style="font-size:42px">🌷</span>
       <strong>MAGIC GARDEN</strong>
-      <span>กรุณาตรวจสอบไฟล์ assets/profile/profile.webp</span>
+      <span>ไม่สามารถโหลดรูปโปรไฟล์ได้</span>
     </div>
   `;
 }
 
+function portfolio() {
+  return `
+    <section>
+      <div class="portrait-wrap">
+        ${profileImageHTML()}
+        <span class="portrait-note">
+          The creator · Academic portfolio
+        </span>
+      </div>
+    </section>
+  `;
+}
 const gardenArt = `
 <svg viewBox="0 0 400 480" role="img" aria-label="ภาพสวนเวทมนตร์เชิงพฤกษศาสตร์" xmlns="http://www.w3.org/2000/svg">
   <defs>
