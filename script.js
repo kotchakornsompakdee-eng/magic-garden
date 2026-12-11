@@ -249,33 +249,36 @@ const markSeen = n => {
   } catch (e) {}
 };
 
-/* แสดงภาพหน้าจอจาก assets/screenshots และสำรองที่โฟลเดอร์หลัก */
+/* แสดงภาพบทเรียนจากไฟล์เดี่ยวที่อยู่ระดับเดียวกับ index.html */
+function screenshotHTML(number, alt = "ภาพหน้าจอจาก Scratch") {
+  const n = String(number).padStart(2, "0");
 
-
-/* ระบบแสดงรูปโปรไฟล์ */
-
-/* ระบบแสดงรูปโปรไฟล์ */
-function profileImageHTML() {
   return `
-    <img
-      class="profile-image"
-      src="./profile.webp"
-      alt="รูปผู้จัดทำ"
-      loading="lazy"
-    >
+    <figure class="screenshot-wrap">
+      <img
+        src="./lesson${n}.png"
+        alt="${esc(alt)}"
+        loading="lazy"
+        style="display:block;width:100%;height:auto;border-radius:14px;"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='block';"
+      >
+      <p style="display:none;text-align:center;padding:24px;">
+        🌷 ไม่พบไฟล์ภาพ lesson${n}.png
+      </p>
+    </figure>
   `;
 }
 
-/* ระบบโหลดรูปโปรไฟล์สำหรับ GitHub Pages */
-
+/* ระบบแสดงรูปโปรไฟล์ */
 function profileImageHTML() {
   return `
     <img
-      src="https://kotchakornsompakdee-eng.github.io/magic-garden/profile.webp"
+      src="./assets/profile/profile.webp"
       alt="รูปผู้จัดทำ"
       class="profile-image"
+      loading="lazy"
       style="display:block;width:100%;max-width:320px;height:auto;object-fit:cover;border-radius:18px;margin:auto;"
-      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+      onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
     >
     <div
       class="profile-image-missing"
@@ -283,24 +286,11 @@ function profileImageHTML() {
     >
       <span style="font-size:42px">🌷</span>
       <strong>MAGIC GARDEN</strong>
-      <span>ไม่พบไฟล์ profile.webp</span>
+      <span>ไม่พบไฟล์ assets/profile/profile.webp</span>
     </div>
   `;
 }
 
-
-function portfolio() {
-  return `
-    <section>
-      <div class="portrait-wrap">
-        ${profileImageHTML()}
-        <span class="portrait-note">
-          The creator · Academic portfolio
-        </span>
-      </div>
-    </section>
-  `;
-}
 const gardenArt = `
 <svg viewBox="0 0 400 480" role="img" aria-label="ภาพสวนเวทมนตร์เชิงพฤกษศาสตร์" xmlns="http://www.w3.org/2000/svg">
   <defs>
