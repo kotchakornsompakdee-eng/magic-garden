@@ -250,28 +250,19 @@ const markSeen = n => {
 };
 
 /* แสดงภาพหน้าจอจาก assets/screenshots และสำรองที่โฟลเดอร์หลัก */
-function screenshotHTML(number, alt) {
-  const filename = `lesson${String(number).padStart(2, "0")}.png`;
 
+function profileImageHTML() {
   return `
-    <div class="screenshot-box">
-      <img
-        src="./assets/screenshots/${filename}"
-        alt="${esc(alt)}"
-        loading="lazy"
-        onerror="
-          if (!this.dataset.tried) {
-            this.dataset.tried = '1';
-            this.src = './${filename}';
-          } else {
-            this.style.display = 'none';
-            this.nextElementSibling.style.display = 'block';
-          }
-        "
-      >
-      <div class="screenshot-missing" style="display:none">
-        ไม่พบไฟล์ภาพ ${filename} กรุณาตรวจสอบชื่อไฟล์และตำแหน่งภาพใน GitHub
-      </div>
+    <img
+      src="./profile.webp"
+      alt="The creator"
+      class="profile-image"
+      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+    >
+    <div class="profile-image-missing" style="display:none">
+      <span style="font-size:42px">🌷</span>
+      <strong>MAGIC GARDEN</strong>
+      <span>ไม่สามารถโหลดรูปโปรไฟล์ได้</span>
     </div>
   `;
 }
