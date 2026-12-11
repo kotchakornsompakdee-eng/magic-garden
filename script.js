@@ -253,6 +253,8 @@ const markSeen = n => {
 
 
 /* ระบบแสดงรูปโปรไฟล์ */
+
+/* ระบบแสดงรูปโปรไฟล์ */
 function profileImageHTML() {
   return `
     <img
@@ -260,28 +262,7 @@ function profileImageHTML() {
       src="./profile.webp"
       alt="รูปผู้จัดทำ"
       loading="lazy"
-      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
     >
-    <div
-      class="profile-image-missing"
-      style="
-        display:none;
-        width:100%;
-        min-height:260px;
-        align-items:center;
-        justify-content:center;
-        flex-direction:column;
-        gap:10px;
-        background:#f3e8f0;
-        color:#6a4267;
-        text-align:center;
-        padding:20px;
-      "
-    >
-      <span style="font-size:42px">🌷</span>
-      <strong>MAGIC GARDEN</strong>
-      <span>ไม่พบไฟล์ profile.webp</span>
-    </div>
   `;
 }
 
