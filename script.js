@@ -273,33 +273,23 @@ function profileImageHTML() {
 function profileImageHTML() {
   return `
     <img
-      src="./profile.webp"
-      alt="The creator"
+      src="https://kotchakornsompakdee-eng.github.io/magic-garden/profile.webp"
+      alt="รูปผู้จัดทำ"
       class="profile-image"
+      style="display:block;width:100%;max-width:320px;height:auto;object-fit:cover;border-radius:18px;margin:auto;"
       onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
     >
     <div
       class="profile-image-missing"
-      style="
-        display:none;
-        width:100%;
-        min-height:260px;
-        align-items:center;
-        justify-content:center;
-        flex-direction:column;
-        gap:10px;
-        background:#f3e8f0;
-        color:#6a4267;
-        text-align:center;
-        padding:20px;
-      "
+      style="display:none;min-height:260px;align-items:center;justify-content:center;flex-direction:column;gap:10px;text-align:center;"
     >
       <span style="font-size:42px">🌷</span>
       <strong>MAGIC GARDEN</strong>
-      <span>ไม่สามารถโหลดรูปโปรไฟล์ได้</span>
+      <span>ไม่พบไฟล์ profile.webp</span>
     </div>
   `;
 }
+
 
 function portfolio() {
   return `
