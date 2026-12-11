@@ -254,7 +254,7 @@ const markSeen = n => {
 function profileImageHTML() {
   return `
     <img
-      src="./profile.webp"
+      src="./assets/profile/profile.webp"
       alt="The creator"
       class="profile-image"
       onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
