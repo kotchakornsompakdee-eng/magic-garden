@@ -278,18 +278,14 @@ function screenshotHTML(number, alt) {
 
 /* แก้ไขระบบโหลดรูปโปรไฟล์สำหรับ GitHub Pages */
 /* ระบบโหลดรูปโปรไฟล์สำหรับ GitHub Pages */
-function profileImageHTML() {
+function portfolio() {
   return `
-    <img
-      class="avatar"
-      src="./profile.webp"
-      alt="รูปถ่ายผู้จัดทำ"
-      loading="eager"
-      onerror="
-        this.style.display = 'none';
-        this.nextElementSibling.style.display = 'flex';
-      "
-    >
+    <section>
+      <div class="portrait-wrap">
+        ${profileImageHTML()}
+        <span class="portrait-note">The creator · Academic portfolio</span>
+      </div>
+    </section>
   `;
 }
     <div
